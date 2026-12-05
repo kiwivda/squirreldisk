@@ -1,3 +1,40 @@
+> [!IMPORTANT]
+> **This is a personal fork, not the official SquirrelDisk.** It is the official 2.6.1
+> with the pull requests still open upstream merged in, plus a few Windows fixes of my
+> own. The original project lives at [adileo/squirreldisk](https://github.com/adileo/squirreldisk).
+
+### Windows build: `2.6.2-kiwivda`
+
+[**Download the installer (.msi)**](https://github.com/kiwivda/squirreldisk/releases/latest) ·
+[portable .exe](https://github.com/kiwivda/squirreldisk/releases/latest) ·
+[release notes](https://github.com/kiwivda/squirreldisk/releases/tag/v2.6.2-kiwivda)
+
+Per-user, no admin rights: installs to `%LOCALAPPDATA%\Programs\SquirrelDisk`, appears in
+*Settings → Apps* with a working uninstaller, and puts the `squirreldisk` command on your
+`PATH` (`squirreldisk.com`, the headless build).
+
+What's in it, compared to the official 2.6.1:
+
+| Change | Where it comes from |
+|---|---|
+| "Scan with SquirrelDisk" no longer fails with an access-denied dialog (`\\?\` paths) | upstream PR [#93](https://github.com/adileo/squirreldisk/pull/93), issue [#90](https://github.com/adileo/squirreldisk/issues/90) |
+| Right-click on a **drive** opens the app and scans the whole volume | this fork, proposed in [#100](https://github.com/adileo/squirreldisk/pull/100) |
+| The context menu fits its longest label instead of clipping it | upstream PR [#98](https://github.com/adileo/squirreldisk/pull/98) |
+| The audio device is opened only when a sound plays, and released after | upstream PR [#99](https://github.com/adileo/squirreldisk/pull/99) |
+| Duplicate finder: file-size presets, OS-folder protection, Recycle Bin only | upstream PR [#87](https://github.com/adileo/squirreldisk/pull/87) |
+| The executable carries version information (Task Manager, file properties) | this fork, proposed in [#101](https://github.com/adileo/squirreldisk/pull/101) |
+
+> [!WARNING]
+> **Leave auto-update off** in this build. The updater checks `adileo/squirreldisk` and
+> would replace it with the official release, which still has the bugs listed above.
+
+Building it: `cargo build --release` (Rust, MSVC toolchain); the installer is
+`packaging/windows/squirreldisk.wxs`, compiled with `wix build`; tests: `cargo test --release`.
+
+Everything below is the upstream README.
+
+---
+
 <p align="center">
   <img src="assets/icon/icon-256.png" width="128" alt="SquirrelDisk logo">
 </p>
