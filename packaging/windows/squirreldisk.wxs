@@ -44,6 +44,24 @@
             <RemoveRegistryKey Id="RemoveDriveMenu" Root="HKCU" Key="Software\Classes\Drive\shell\SquirrelDisk" Action="removeOnUninstall" />
             <RegistryValue Root="HKCU" Key="Software\SquirrelDisk" Name="FolderMenuCleanup" Type="integer" Value="1" KeyPath="yes" />
           </Component>
+
+          <!-- Add/Remove Programs entry. Windows Installer reliably writes it
+               for per-machine installs but, for per-user packages run silently
+               (`msiexec /qn`), it can finish without ever publishing the
+               product to the panel. Writing it here makes the app always
+               listed and uninstallable, which is the point of the MSI. -->
+          <Component Id="AddRemoveEntry" Guid="9d1b7c4e-2f58-4a63-8b17-5c6a3e0f9d24">
+            <RegistryKey Root="HKCU" Key="Software\Microsoft\Windows\CurrentVersion\Uninstall\[ProductCode]">
+              <RegistryValue Name="DisplayName" Type="string" Value="SquirrelDisk" KeyPath="yes" />
+              <RegistryValue Name="DisplayVersion" Type="string" Value="$(Version)" />
+              <RegistryValue Name="DisplayIcon" Type="string" Value="[INSTALLFOLDER]squirreldisk.exe,0" />
+              <RegistryValue Name="InstallLocation" Type="string" Value="[INSTALLFOLDER]" />
+              <RegistryValue Name="Publisher" Type="string" Value="SquirrelDisk" />
+              <RegistryValue Name="UninstallString" Type="string" Value="MsiExec.exe /I[ProductCode]" />
+              <RegistryValue Name="NoModify" Type="integer" Value="1" />
+              <RegistryValue Name="NoRepair" Type="integer" Value="1" />
+            </RegistryKey>
+          </Component>
         </Directory>
       </Directory>
     </StandardDirectory>
@@ -61,6 +79,7 @@
       <ComponentRef Id="StartMenuShortcut" />
       <ComponentRef Id="CommandLine" />
       <ComponentRef Id="FolderMenuCleanup" />
+      <ComponentRef Id="AddRemoveEntry" />
     </Feature>
 
     <!-- Offer to start the app at the end of the install -->
