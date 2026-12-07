@@ -2848,7 +2848,7 @@ dependencies = [
 
 [[package]]
 name = "squirreldisk"
-version = "2.6.2-kiwivda"
+version = "2.6.3-kiwivda"
 dependencies = [
  "eframe",
  "egui_glow",

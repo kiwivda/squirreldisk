@@ -1,8 +1,8 @@
 1 ICON "../../assets/icon/SquirrelDisk.ico"
 
 1 VERSIONINFO
-FILEVERSION 2,6,2,0
-PRODUCTVERSION 2,6,2,0
+FILEVERSION 2,6,3,0
+PRODUCTVERSION 2,6,3,0
 FILEFLAGSMASK 0x3fL
 FILEFLAGS 0x0L
 FILEOS 0x40004L
@@ -15,12 +15,12 @@ BEGIN
         BEGIN
             VALUE "CompanyName", "SquirrelDisk"
             VALUE "FileDescription", "SquirrelDisk"
-            VALUE "FileVersion", "2.6.2-kiwivda"
+            VALUE "FileVersion", "2.6.3-kiwivda"
             VALUE "InternalName", "squirreldisk"
             VALUE "LegalCopyright", "AGPL-3.0-only"
             VALUE "OriginalFilename", "squirreldisk.exe"
             VALUE "ProductName", "SquirrelDisk"
-            VALUE "ProductVersion", "2.6.2-kiwivda"
+            VALUE "ProductVersion", "2.6.3-kiwivda"
         END
     END
     BLOCK "VarFileInfo"

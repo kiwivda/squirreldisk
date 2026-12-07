@@ -14,7 +14,7 @@
            UpgradeCode="6f1d2c64-9a3b-4f7e-8c55-2b7d9e1a4c10"
            Scope="perUser"
            Compressed="yes">
-    <MajorUpgrade DowngradeErrorMessage="A newer version of SquirrelDisk is already installed." />
+    <MajorUpgrade AllowSameVersionUpgrades="yes" DowngradeErrorMessage="A newer version of SquirrelDisk is already installed." />
     <MediaTemplate EmbedCab="yes" />
 
     <Icon Id="AppIcon" SourceFile="assets\icon\SquirrelDisk.ico" />
@@ -43,6 +43,45 @@
             <RemoveRegistryKey Id="RemoveDirBgMenu" Root="HKCU" Key="Software\Classes\Directory\Background\shell\SquirrelDisk" Action="removeOnUninstall" />
             <RemoveRegistryKey Id="RemoveDriveMenu" Root="HKCU" Key="Software\Classes\Drive\shell\SquirrelDisk" Action="removeOnUninstall" />
             <RegistryValue Root="HKCU" Key="Software\SquirrelDisk" Name="FolderMenuCleanup" Type="integer" Value="1" KeyPath="yes" />
+          </Component>
+
+          <!-- "Scan with SquirrelDisk" verbs, written by the installer too so a
+               reinstall or a repair brings the menu back without launching the
+               app. The app rewrites them at launch, pointing at itself and
+               using the UI language, which is what keeps them correct when it
+               is moved. A verb without a \command value is not shown by
+               Explorer at all, so these entries are what makes the menu exist.
+               The drive verb passes %1 unquoted: a drive root ends with a
+               backslash and "%1" = "H:\" makes Windows escape the closing
+               quote, so the app would receive H:" and fail. -->
+          <Component Id="FolderMenuDirectory" Guid="5b8f1d3c-7a24-4e96-b31f-8c0d6a2e9471">
+            <RegistryKey Root="HKCU" Key="Software\Classes\Directory\shell\SquirrelDisk">
+              <RegistryValue Type="string" Value="Scan with SquirrelDisk" />
+              <RegistryValue Name="Icon" Type="string" Value="&quot;[INSTALLFOLDER]squirreldisk.exe&quot;,0" />
+              <RegistryKey Key="command">
+                <RegistryValue Type="string" KeyPath="yes" Value="&quot;[INSTALLFOLDER]squirreldisk.exe&quot; &quot;%1&quot;" />
+              </RegistryKey>
+            </RegistryKey>
+          </Component>
+
+          <Component Id="FolderMenuBackground" Guid="8d02b6f4-1c9a-4f57-a8e3-6b41d72c05e8">
+            <RegistryKey Root="HKCU" Key="Software\Classes\Directory\Background\shell\SquirrelDisk">
+              <RegistryValue Type="string" Value="Scan with SquirrelDisk" />
+              <RegistryValue Name="Icon" Type="string" Value="&quot;[INSTALLFOLDER]squirreldisk.exe&quot;,0" />
+              <RegistryKey Key="command">
+                <RegistryValue Type="string" KeyPath="yes" Value="&quot;[INSTALLFOLDER]squirreldisk.exe&quot; &quot;%V&quot;" />
+              </RegistryKey>
+            </RegistryKey>
+          </Component>
+
+          <Component Id="FolderMenuDrive" Guid="e3a75c19-4b68-42d0-9f71-2c58a0b6d473">
+            <RegistryKey Root="HKCU" Key="Software\Classes\Drive\shell\SquirrelDisk">
+              <RegistryValue Type="string" Value="Scan with SquirrelDisk" />
+              <RegistryValue Name="Icon" Type="string" Value="&quot;[INSTALLFOLDER]squirreldisk.exe&quot;,0" />
+              <RegistryKey Key="command">
+                <RegistryValue Type="string" KeyPath="yes" Value="&quot;[INSTALLFOLDER]squirreldisk.exe&quot; %1" />
+              </RegistryKey>
+            </RegistryKey>
           </Component>
 
           <!-- Add/Remove Programs entry. Windows Installer reliably writes it
@@ -79,6 +118,9 @@
       <ComponentRef Id="StartMenuShortcut" />
       <ComponentRef Id="CommandLine" />
       <ComponentRef Id="FolderMenuCleanup" />
+      <ComponentRef Id="FolderMenuDirectory" />
+      <ComponentRef Id="FolderMenuBackground" />
+      <ComponentRef Id="FolderMenuDrive" />
       <ComponentRef Id="AddRemoveEntry" />
     </Feature>
 

@@ -3,11 +3,11 @@
 > with the pull requests still open upstream merged in, plus a few Windows fixes of my
 > own. The original project lives at [adileo/squirreldisk](https://github.com/adileo/squirreldisk).
 
-### Windows build: `2.6.2-kiwivda`
+### Windows build: `2.6.3-kiwivda`
 
 [**Download the installer (.msi)**](https://github.com/kiwivda/squirreldisk/releases/latest) ·
 [portable .exe](https://github.com/kiwivda/squirreldisk/releases/latest) ·
-[release notes](https://github.com/kiwivda/squirreldisk/releases/tag/v2.6.2-kiwivda)
+[release notes](https://github.com/kiwivda/squirreldisk/releases/tag/v2.6.3-kiwivda)
 
 Per-user, no admin rights: installs to `%LOCALAPPDATA%\Programs\SquirrelDisk`, appears in
 *Settings → Apps* with a working uninstaller, and puts the `squirreldisk` command on your
@@ -23,6 +23,7 @@ What's in it, compared to the official 2.6.1:
 | The audio device is opened only when a sound plays, and released after | upstream PR [#99](https://github.com/adileo/squirreldisk/pull/99) |
 | Duplicate finder: file-size presets, OS-folder protection, Recycle Bin only | upstream PR [#87](https://github.com/adileo/squirreldisk/pull/87) |
 | The executable carries version information (Task Manager, file properties) | this fork, proposed in [#101](https://github.com/adileo/squirreldisk/pull/101) |
+| The installer writes the context-menu entries itself, so reinstalling or repairing brings them back | this fork, 2.6.3 |
 
 > [!WARNING]
 > **Leave auto-update off** in this build. The updater checks `adileo/squirreldisk` and
