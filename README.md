@@ -1,3 +1,36 @@
+> [!IMPORTANT]
+> **This is a personal fork, not the official SquirrelDisk.** It is the official
+> **2.7.0** with the one Windows pull request still open upstream merged in, plus my own
+> packaging fixes. The original project lives at [adileo/squirreldisk](https://github.com/adileo/squirreldisk).
+
+### Windows build: `2.7.0-kiwivda`
+
+[**Download the installer (.msi)**](https://github.com/kiwivda/squirreldisk/releases/latest) ·
+[portable .exe](https://github.com/kiwivda/squirreldisk/releases/latest) ·
+[release notes](https://github.com/kiwivda/squirreldisk/releases/tag/v2.7.0-kiwivda)
+
+Everything the official 2.7.0 has, plus:
+
+| Change | Where it comes from |
+|---|---|
+| Duplicate finder: file-size presets (small, medium, large, huge, gigantic) and OS/application folders kept out of the search | upstream PR [#87](https://github.com/adileo/squirreldisk/pull/87), still open: the author wants size filters to work the same on every system first |
+| The installer writes the three "Scan with SquirrelDisk" verbs itself, so reinstalling or repairing brings a broken or missing menu back | this fork |
+| The installer publishes its own *Settings → Apps* entry and allows same-version upgrades, so a rebuilt package actually upgrades instead of silently reconfiguring | this fork |
+
+> [!NOTE]
+> The bugs this fork fixed in 2.6.x — "Scan with SquirrelDisk" failing with an access
+> denied dialog, the drive entry doing nothing, and the executable having no version
+> information — are all fixed in the official **2.7.0**, which credits the reports and
+> diagnoses in its release notes. That code is no longer here: 2.7.0 has its own version.
+
+> [!WARNING]
+> **Leave auto-update off** in this build. The updater checks `adileo/squirreldisk` and
+> would replace it with the official 2.7.0, which still lacks the two changes above.
+
+Everything below is the upstream README.
+
+---
+
 <p align="center">
   <img src="assets/icon/icon-256.png" width="128" alt="SquirrelDisk logo">
 </p>
@@ -126,6 +159,28 @@ Interested? Head to [squirreldisk.com/sponsors](https://squirreldisk.com/sponsor
 
 - Chat with us on [Discord](https://discord.gg/Xp8QtMM65w)
 - Report bugs and suggest ideas in [issues](https://github.com/adileo/squirreldisk/issues)
+
+## Windows duplicate file size filter
+
+On Windows, **Find duplicates → File size** limits the comparison to each file's
+size. Choose All sizes, Small (64 KB–1 MB), Medium
+(>1 MB–128 MB), Large (>128 MB–1 GB), Huge (>1 GB–4 GB), or Gigantic (>4 GB).
+KB, MB and GB use multiples of 1024. Empty files are ignored. All sizes includes
+nonempty files below the previous 64 KB minimum. Changing the size restarts an
+existing comparison and clears its selections; name and media filters still apply.
+The size control is available only in the Windows desktop app.
+
+Windows duplicate search skips OS folders, installed applications and their data
+(including Windows, Program Files, ProgramData and AppData on any drive), system
+files, junctions/symlinks and binary components such as DLL and SYS files.
+EXE and MSI files outside protected locations (for example, downloaded installers)
+are included; the running SquirrelDisk executable itself is excluded.
+Custom OS and application-data locations reported by Windows environment variables
+are also excluded. These checks apply even when a protected folder is chosen
+directly, and local targets are checked again before removal. Local Windows
+duplicates can only be moved to the Recycle Bin: permanent deletion is disabled,
+and recycling errors have no permanent-delete fallback. Remote/cloud copies
+still have no Recycle Bin and require the existing irreversible-removal warning.
 
 ## Build from source
 
